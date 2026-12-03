@@ -1,0 +1,32 @@
+{
+  "name": "engine-browser",
+  "version": "0.1.0",
+  "private": true,
+  "author": "Engine Browser Team",
+  "description": "可切换搜索引擎的浏览器应用 — 全栈骨架 (React + FastAPI + SQL Server) + 桌面单安装包",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev:client": "npm run dev -w client",
+    "build": "npm run build -w client",
+    "api:init": "python -m venv backend/.venv && backend/.venv/Scripts/python.exe -m pip install -r backend/requirements.txt",
+    "api": "backend/.venv/Scripts/python.exe -m uvicorn app.main:app --app-dir backend --reload --port 8000",
+    "electron:dev": "npm run build && electron .",
+    "pkg:api": "cd backend && .venv/Scripts/python.exe -m PyInstaller --noconfirm --distpath dist-v3 engine_browser.spec",
+    "pkg:all": "npm run build && npm run pkg:api && electron-builder --win --x64",
+    "pkg:dir": "npm run build && npm run pkg:api && electron-builder --win --dir"
+  },
+  "workspaces": [
+    "client"
+  ],
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  }
+}

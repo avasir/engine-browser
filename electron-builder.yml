@@ -1,0 +1,48 @@
+appId: com.enginebrowser.desktop
+productName: 引擎浏览器
+copyright: Copyright © 2026
+directories:
+  output: release-v12
+  buildResources: electron/build
+
+# 禁用 asar：避免 integrity 校验问题，主进程代码以明文目录分发
+asar: false
+
+files:
+  - electron/main.cjs
+  - electron/preload.cjs
+
+# 前端构建产物与后端 exe 作为额外资源随包分发
+extraResources:
+  - from: client/dist
+    to: client
+    filter:
+      - "**/*"
+  - from: backend/dist-v3/engine-browser-api
+    to: backend/engine-browser-api
+    filter:
+      - "**/*"
+
+win:
+  target:
+    - target: nsis
+      arch: x64
+  icon: electron/build/icon.ico
+  # 跳过 winCodeSign 工具链：本机无创建符号链接权限，且我们不需要代码签名
+  signAndEditExecutable: false
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 引擎浏览器
+  # 安装包用英文文件名，便于自动更新的 URL 引用
+  artifactName: "${name}-setup-${version}.${ext}"
+
+# 自动更新源（GitHub Releases）。新版本上传到 Releases 即可被检测到。
+publish:
+  provider: github
+  owner: avasir
+  repo: engine-browser

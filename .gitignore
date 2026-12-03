@@ -1,0 +1,39 @@
+# 依赖
+node_modules/
+
+# 前端构建产物
+dist/
+
+# 后端
+backend/.venv/
+backend/build/
+backend/dist/
+backend/dist-v3/
+__pycache__/
+*.pyc
+
+# 数据库
+server/data/*.db
+*.db
+
+# 打包产物（安装包、免安装目录）
+release/
+release-*/
+*.exe
+*.blockmap
+
+# 日志
+*.log
+
+# 环境与密钥（重要：token/密码绝不入库）
+.env
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 调试文件
+engine-browser-debug.log
+
+# WorkBuddy 本地工作区（工作笔记，不入库）
+.workbuddy/
